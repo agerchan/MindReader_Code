@@ -178,66 +178,6 @@ class segmentObject(models.Model):
         self.new_explanation_prev += [self.new_explanation]
     self.new_explanation = new_explanation
 
-  # def undo_explanation(self):
-  #   if self.new_explanation_prev != None and len(self.new_explanation_prev) != 0:
-  #     self.new_explanation = self.new_explanation_prev[-1]
-  #     # del self.new_explanation_prev[-1]
-  #     self.new_explanation_prev = self.new_explanation_prev[:-1]
-  #   # print(self.new_explanation_prev, self.new_explanation)
-
-  # def generate_from_seg(self):
-  #   # here are the cases
-
-  #   # blank before
-  #   if (self.old_segment == None or self.old_segment ==  "") and (self.old_explanation == None or self.old_explanation ==  ""):
-  #     r = RandomWords()
-  #     rand_seed = r.get_random_word()
-
-  #     prompt = f"What is a word or number you could use in a password, related to {rand_seed}? Respond with only that string."
-  #     new_elem = generate_single(prompt)
-  #     self.update_segment(new_elem)
-  #     self.update_explanation("randomly selected")
-  #     self.save()
-  #     return
-
-  #   if self.old_explanation == None or self.old_explanation == "":
-  #     elem_str = f'"{self.old_segment}"'
-  #   else:
-  #     elem_str = f'"{self.old_segment}" ({self.old_explanation})'
-
-  #   # new explanation blank
-  #   # old segment general - just fill in new segment, leave new exp blank
-  #   #   maaaybe fill in the new explanation post factum
-  #   # old segment personal -  just fill in new explanation with a suggestion of what to do
-  #   if self.new_explanation == None or self.new_explanation == "":
-  #     prompt = f'Is the password element {elem_str} reference information personal to the user, or just general information? Respond with "personal" or "not personal"'
-  #     response = generate(prompt).lower().strip()
-  #     while response != "personal" and response != "not personal":
-  #         response = generate(prompt).lower().strip()
-      
-  #     if response == "personal":
-  #         # fill out just new_explanation
-  #         prompt = f'For a user that has {elem_str} in their password, what is another similar personal element they could include? Respond with ONLY the element (ex. "birthday of spouse" rather than a specific date.)'
-  #         self.update_segment(generate(prompt))
-  #     else:
-  #         # redo like the old method
-  #         prompt = f'For a user that has {elem_str} in their password, what is another easy to remember element that is related to that that they can use instead? Return ONLY a single element, a signle word.'
-  #         self.update_explanation(generate_single(prompt).replace('"', ''))
-
-
-  #   # new explanation filled in (either by us or by user)
-  #   # new segment is blank?
-  #   # new segment is filled in?
-  #   # i think that is irrelevant
-  #   # if we marked it as personal
-  #   else:
-  #     # fill out just nw_segment
-  #     prompt = f'What string can a user include in their password, related to "{self.new_explanation}"? Respond with only the string.'
-  #     self.update_segment(generate_single(prompt).replace('"', ''))
-
-  #   self.save()
-  #   return
-
 class log(models.Model):
   type    = models.CharField(max_length=100, default="")
   uname   = models.CharField(max_length=100, default="")
