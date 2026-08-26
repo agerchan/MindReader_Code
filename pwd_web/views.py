@@ -34,7 +34,6 @@ def _my_json_error_response(message, status=200):
   response_json = '{ "error": "' + message + '" }'
   return HttpResponse(response_json, content_type='application/json', status=status)
 
-# https://pypi.org/project/pyleetspeak/
 def undo_leetspeak(pwd):
     prompt = f'Is the passphrase "{pwd}" written in leetspeak? Respond in one word, just "yes" or "no".'
     res = generate(prompt, temp=0.01, big=True)
